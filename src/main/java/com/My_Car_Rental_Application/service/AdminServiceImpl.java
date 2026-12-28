@@ -535,7 +535,7 @@ public class AdminServiceImpl implements AdminService {
 		String lower = filename.toLowerCase();
 
 		boolean valid = lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".png")
-				|| lower.endsWith(".webp") || lower.endsWith(".avif");
+				|| lower.endsWith(".webp") || lower.endsWith(".avif")|| lower.endsWith(".gif") || lower.endsWith(".bmp");
 
 		if (!valid) {
 			throw new IllegalArgumentException("Unsupported image format: " + filename);
@@ -623,67 +623,129 @@ public class AdminServiceImpl implements AdminService {
 
 	}
 
+//	private BookingResponseDto convertToDto(Booking booking) {
+//
+//		BookingResponseDto dto = new BookingResponseDto();
+//
+//		// Booking details
+//		dto.setBookingId(booking.getId());
+//		dto.setCreatedAt(booking.getCreatedAt());
+//		dto.setStatus(booking.getBookingStatus());
+//
+//		dto.setPickupDate(booking.getPickupDate());
+//		dto.setDropoffDate(booking.getDropoffDate());
+//
+//		dto.setPickupLocation(booking.getPickupLocation());
+//		dto.setDropoffLocation(booking.getDropoffLocation());
+//
+//		dto.setTripDriverType(booking.getTripDriverType());
+//
+//		dto.setDays(booking.getDays());
+//		dto.setTotal(booking.getTotal());
+//		dto.setPrice(booking.getPrice());
+//		dto.setName(booking.getUser().getFirstName());
+//		dto.setUserEmail(booking.getUser().getEmail());
+//
+//		// User details
+//		if (booking.getUser() != null) {
+//			UserRequest user = booking.getUser();
+//			dto.setUserId(user.getId());
+//			dto.setFirstName(booking.getUser().getFirstName());
+//			dto.setLastName(booking.getUser().getLastName());
+//			dto.setUserEmail(user.getEmail());
+//
+//			String firstName = booking.getUser().getFirstName() == null ? "" : booking.getUser().getFirstName();
+//
+//			String lastName = booking.getUser().getLastName() == null ? "" : booking.getUser().getLastName();
+//
+//			dto.setUserName((firstName + " " + lastName).trim());
+//		}
+//
+//		// Car details
+//		if (booking.getAdminCarsData() != null) {
+//
+//			AdminCarsData car = booking.getAdminCarsData();
+//
+//			dto.setBrand(car.getBrand());
+//			dto.setCarId(car.getId());
+//			dto.setDescription(car.getDescription());
+//			dto.setFeatures(car.getFeatures());
+//			dto.setFuelType(car.getFuelType());
+//
+//			dto.setMainImage(car.getMainImage());
+//			dto.setImg1(car.getImg1());
+//			dto.setImg2(car.getImg2());
+//			dto.setImg3(car.getImg3());
+//
+//			dto.setName(car.getName());
+//			dto.setSeating(car.getSeating());
+//			dto.setTransmition(car.getTransmition());
+//
+//		}
+//
+//		return dto;
+//	}
+	
 	private BookingResponseDto convertToDto(Booking booking) {
 
-		BookingResponseDto dto = new BookingResponseDto();
+	    BookingResponseDto dto = new BookingResponseDto();
 
-		// Booking details
-		dto.setBookingId(booking.getId());
-		dto.setCreatedAt(booking.getCreatedAt());
-		dto.setStatus(booking.getBookingStatus());
+	    // Booking details
+	    dto.setBookingId(booking.getId());
+	    dto.setCreatedAt(booking.getCreatedAt());
+	    dto.setStatus(booking.getBookingStatus());
 
-		dto.setPickupDate(booking.getPickupDate());
-		dto.setDropoffDate(booking.getDropoffDate());
+	    dto.setPickupDate(booking.getPickupDate());
+	    dto.setDropoffDate(booking.getDropoffDate());
 
-		dto.setPickupLocation(booking.getPickupLocation());
-		dto.setDropoffLocation(booking.getDropoffLocation());
+	    dto.setPickupLocation(booking.getPickupLocation());
+	    dto.setDropoffLocation(booking.getDropoffLocation());
 
-		dto.setTripDriverType(booking.getTripDriverType());
+	    dto.setTripDriverType(booking.getTripDriverType());
 
-		dto.setDays(booking.getDays());
-		dto.setTotal(booking.getTotal());
-		dto.setPrice(booking.getPrice());
-		dto.setName(booking.getUser().getFirstName());
-		dto.setUserEmail(booking.getUser().getEmail());
+	    dto.setDays(booking.getDays());
+	    dto.setTotal(booking.getTotal());
+	    dto.setPrice(booking.getPrice());
 
-		// User details
-		if (booking.getUser() != null) {
-			UserRequest user = booking.getUser();
-			dto.setUserId(user.getId());
-			dto.setFirstName(booking.getUser().getFirstName());
-			dto.setLastName(booking.getUser().getLastName());
-			dto.setUserEmail(user.getEmail());
+	    // User details
+	    if (booking.getUser() != null) {
+	        UserRequest user = booking.getUser();
 
-			String firstName = booking.getUser().getFirstName() == null ? "" : booking.getUser().getFirstName();
+	        dto.setUserId(user.getId());
+	        dto.setFirstName(user.getFirstName());
+	        dto.setLastName(user.getLastName());
+	        dto.setUserEmail(user.getEmail());
+	        dto.setName(user.getFirstName());   // moved here from outside the if
 
-			String lastName = booking.getUser().getLastName() == null ? "" : booking.getUser().getLastName();
+	        String firstName = user.getFirstName() == null ? "" : user.getFirstName();
+	        String lastName = user.getLastName() == null ? "" : user.getLastName();
 
-			dto.setUserName((firstName + " " + lastName).trim());
-		}
+	        dto.setUserName((firstName + " " + lastName).trim());
+	    }
 
-		// Car details
-		if (booking.getAdminCarsData() != null) {
+	    // Car details
+	    if (booking.getAdminCarsData() != null) {
 
-			AdminCarsData car = booking.getAdminCarsData();
+	        AdminCarsData car = booking.getAdminCarsData();
 
-			dto.setBrand(car.getBrand());
-			dto.setCarId(car.getId());
-			dto.setDescription(car.getDescription());
-			dto.setFeatures(car.getFeatures());
-			dto.setFuelType(car.getFuelType());
+	        dto.setBrand(car.getBrand());
+	        dto.setCarId(car.getId());
+	        dto.setDescription(car.getDescription());
+	        dto.setFeatures(car.getFeatures());
+	        dto.setFuelType(car.getFuelType());
 
-			dto.setMainImage(car.getMainImage());
-			dto.setImg1(car.getImg1());
-			dto.setImg2(car.getImg2());
-			dto.setImg3(car.getImg3());
+	        dto.setMainImage(car.getMainImage());
+	        dto.setImg1(car.getImg1());
+	        dto.setImg2(car.getImg2());
+	        dto.setImg3(car.getImg3());
 
-			dto.setName(car.getName());
-			dto.setSeating(car.getSeating());
-			dto.setTransmition(car.getTransmition());
+	        dto.setName(car.getName());   // this overwrites the user name set above
+	        dto.setSeating(car.getSeating());
+	        dto.setTransmition(car.getTransmition());
 
-		}
+	    }
 
-		return dto;
+	    return dto;
 	}
 
 	@Override
