@@ -63,8 +63,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import java.io.IOException;
 
-import io.jsonwebtoken.io.IOException;
 import jakarta.annotation.PostConstruct;
 
 /**
@@ -97,7 +97,7 @@ public class WebConfig implements WebMvcConfigurer {
 	}
 
 	@PostConstruct
-	public void init() throws java.io.IOException {
+	public void init()  {
 		try {
 			Files.createDirectories(Paths.get(carImagesDir));
 			Files.createDirectories(Paths.get(userDocumentsDir));
